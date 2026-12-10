@@ -1,0 +1,10 @@
+# Configuração do projeto Cloudflare Pages do painel público (usada por `wrangler pages deploy` rodado em web/).
+# Com este arquivo, os bindings abaixo passam a valer para o projeto: o painel do Cloudflare fica só leitura para eles.
+name = "remocao-pacientes-ba"
+pages_build_output_dir = "dist-publico"
+compatibility_date = "2026-12-01"
+
+# Contador próprio e anônimo de visitas (web/functions/api/visita.ts). Sem IP, sem cookie, sem ID de pessoa.
+[[analytics_engine_datasets]]
+binding = "VISITAS"
+dataset = "remocao_pacientes_ba_visitas"

@@ -87,6 +87,15 @@
 !/web/src/publico/bi/painel-bi.css
 !/web/src/testes/painel-bi.test.tsx
 
+# Contador próprio de visitas (Pages Function + cliente) e configuração do projeto Pages.
+!/web/functions/
+!/web/functions/api/
+!/web/functions/api/visita.ts
+!/web/wrangler.toml
+!/web/src/publico/contador.ts
+!/web/src/testes/contador.test.ts
+!/web/src/testes/visita.test.ts
+
 # Defesa adicional para segredos, backups e artefatos locais.
 **/.env
 **/.env.*

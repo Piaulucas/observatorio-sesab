@@ -25,6 +25,7 @@
   "scripts/publico/publicar_pages.sh",
   "scripts/publico/situacao_doe.json",
   "uv.lock",
+  "web/functions/api/visita.ts",
   "web/package-lock.json",
   "web/package.json",
   "web/publico/estatico/_headers",
@@ -51,15 +52,19 @@
   "web/src/publico/bi/PainelBI.tsx",
   "web/src/publico/bi/modelo.ts",
   "web/src/publico/bi/painel-bi.css",
+  "web/src/publico/contador.ts",
   "web/src/publico/main.tsx",
   "web/src/publico/useDadosPublicos.ts",
   "web/src/simples.css",
+  "web/src/testes/contador.test.ts",
   "web/src/testes/painel-bi.test.tsx",
   "web/src/testes/preparar.ts",
   "web/src/testes/publico.test.ts",
+  "web/src/testes/visita.test.ts",
   "web/src/vite-env.d.ts",
   "web/tsconfig.publico.json",
   "web/vite.portfolio.config.ts",
   "web/vite.publico.config.ts",
-  "web/vitest.publico.config.ts"
+  "web/vitest.publico.config.ts",
+  "web/wrangler.toml"
 ]

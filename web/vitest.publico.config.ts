@@ -9,6 +9,11 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/testes/preparar.ts"],
     css: false,
-    include: ["src/testes/publico.test.ts", "src/testes/painel-bi.test.tsx"],
+    include: [
+      "src/testes/publico.test.ts",
+      "src/testes/painel-bi.test.tsx",
+      "src/testes/contador.test.ts",
+      "src/testes/visita.test.ts",
+    ],
   },
 });
