@@ -36,7 +36,7 @@ CAMPOS_SELECAO = ('importados', 'incluidos', 'incluidos_no_periodo', 'excluidos'
 MALHAS = {'macrorregioes': 'malha_macrorregioes.geojson', 'regioes': 'malha_regioes.geojson',
           'municipios': 'malha_municipios.geojson', 'contorno': 'contorno_ba.geojson'}
 # Data de aquisição dos CSVs oficiais usados na importação (cópia preservada; ver DIAGNOSTICO_FINANCEIRO.md).
-FONTE_ADQUIRIDA_EM = '2026-11-06'
+FONTE_ADQUIRIDA_EM = '2026-12-10'
 
 
 def sha(path):
