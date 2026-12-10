@@ -254,9 +254,12 @@ small {
   font-weight: 600;
 }
 .hoje {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(14px, 1.2vw, 28px);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: clamp(14px, 1.2vw, 28px);
+  align-items: baseline;
+  margin-bottom: 10px;
 }
 .hoje small {
   display: block;
@@ -264,23 +267,20 @@ small {
   color: var(--muted);
 }
 .numero-hoje {
-  display: block;
+  grid-area: 1 / 1;
   color: var(--blue);
   font-size: clamp(64px, 4.4vw, 130px);
   line-height: 1.05;
   letter-spacing: -2px;
 }
-.mais-pendentes strong {
-  display: block;
+.rotulo-hoje { grid-area: 2 / 1; }
+.mais-pendentes {
+  grid-area: 1 / 2;
   color: var(--pendente);
   font-size: clamp(26px, 1.8vw, 48px);
   line-height: 1.1;
 }
-.flutua > small.cadastro {
-  display: block;
-  color: var(--muted);
-  margin: 2px 0 10px;
-}
+.rotulo-pendentes { grid-area: 2 / 2; }
 .numero-bases {
   display: inline-block;
   margin-right: 6px;
@@ -322,12 +322,6 @@ small {
   margin-left: 0;
   color: var(--muted);
   font-size: clamp(11.5px, 0.65vw, 15px);
-}
-.fonte .aviso-valor {
-  display: block;
-  margin-top: 6px;
-  color: var(--ink);
-  font-size: 11px;
 }
 .legenda .autoria {
   display: block;

@@ -398,21 +398,15 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
           <div className="flutua" aria-live="polite">
             <span className="indicador-titulo">Bases credenciadas</span>
             <div className="hoje">
-              <div>
-                <strong className="numero-hoje">{situacao.hoje}</strong>
-                <small>credenciadas hoje</small>
-              </div>
+              <strong className="numero-hoje">{situacao.hoje}</strong>
+              <small className="rotulo-hoje">credenciadas hoje</small>
               {pendentes.length > 0 && (
-                <div className="mais-pendentes">
-                  <strong>+{pendentes.length}</strong>
-                  <small>em credenciamento</small>
-                </div>
+                <>
+                  <strong className="mais-pendentes">+{pendentes.length}</strong>
+                  <small className="rotulo-pendentes">em credenciamento</small>
+                </>
               )}
             </div>
-            <small className="cadastro">
-              {situacao.cadastro} no cadastro desde 2013
-              {situacao.cadastro > situacao.hoje ? " (inclui encerradas)" : ""}
-            </small>
             <strong className="numero-bases">{ns.bases}</strong>
             <small>
               {selecionada
@@ -616,10 +610,6 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
           <footer className="fonte">
             Fonte: {dados.cobertura.fonte}, até {dados.cobertura.fim.split("-").reverse().join("/")}{" "}
             {anos.length ? `(${anos.at(-1)} parcial).` : "(sem pagamentos no recorte)."} Mapa: IBGE e PDR 2026.
-            <span className="aviso-valor">
-              O valor é menor que o total por recebedor no portal: soma só remoções aprovadas. Ainda há remoções em análise
-              para confirmar se pertencem ao credenciamento.
-            </span>
           </footer>
         </aside>
       </div>

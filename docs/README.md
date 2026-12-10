@@ -37,8 +37,9 @@ O repositório contém uma seleção do código necessário para essa versão: i
 O GitHub é a única versão do painel público. Para atualizar:
 
 1. Gerar localmente o JSON dos pagamentos aprovados (`web/publico/estatico/dados/observatorio.json`), a partir do ambiente operacional.
-2. Abrir um pull request com o JSON e os totais conferidos em `web/src/testes/painel-bi.test.tsx`. O workflow `.github/workflows/publicar.yml` confere a lista de arquivos, roda os testes, monta o site e passa a guarda do pacote, sem publicar.
-3. Ao mesclar no `main`, o mesmo workflow publica no Cloudflare Pages. Para isso, o repositório precisa dos segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. Sem eles, o site é montado e conferido, mas não é publicado.
+2. Conferir no Diário Oficial do Estado os atos do Credenciamento 002/2013 publicados desde a última conferência e atualizar `scripts/publico/situacao_doe.json`: termos de adesão novos (a base deixa de estar em credenciamento), habilitações ainda sem termo (bases em credenciamento) e distratos ou descredenciamentos (bases encerradas). Cada base precisa do seu próprio termo. Em seguida, exportar o JSON de novo.
+3. Abrir um pull request com o JSON e os totais conferidos em `web/src/testes/painel-bi.test.tsx`. O workflow `.github/workflows/publicar.yml` confere a lista de arquivos, roda os testes, monta o site e passa a guarda do pacote, sem publicar.
+4. Ao mesclar no `main`, o mesmo workflow publica no Cloudflare Pages. Para isso, o repositório precisa dos segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. Sem eles, o site é montado e conferido, mas não é publicado.
 
 ## Executar a versão pública
 
