@@ -20,7 +20,7 @@ permissions:
 env:
   # Identificador PÚBLICO do contador de visitas (já aparece no HTML do site); não é token de API.
   SITE_TOKEN_METRICAS: c06c8ea1897a4e3a92ca67b167cd744f
-  PROJETO_PAGES: observatorio-sesab
+  PROJETO_PAGES: remocao-pacientes-ba
 
 jobs:
   painel:

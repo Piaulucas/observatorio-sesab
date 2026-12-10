@@ -2,9 +2,9 @@
 
 **Análise da distribuição geográfica das empresas de remoção de pacientes do Credenciamento SESAB nº 002/2013 e dos pagamentos aprovados a elas na Bahia.**
 
-[**Acessar dashboard interativo**](https://observatorio-sesab.pages.dev/)
+[**Acessar dashboard interativo**](https://remocao-pacientes-ba.pages.dev/)
 
-[![Painel Empresas de Remoção de Pacientes · Bahia: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://observatorio-sesab.pages.dev/)
+[![Painel Empresas de Remoção de Pacientes · Bahia: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://remocao-pacientes-ba.pages.dev/)
 
 <sub>Retrato de 10 de dezembro de 2026. Os números do site podem mudar a cada atualização.</sub>
 
@@ -115,4 +115,4 @@ O código deste repositório está sob a [licença MIT](LICENSE). A licença nã
 
 Desenvolvido por Lucas Almeida Piau Santana.
 
-[**Explorar o painel**](https://observatorio-sesab.pages.dev/)
+[**Explorar o painel**](https://remocao-pacientes-ba.pages.dev/)
