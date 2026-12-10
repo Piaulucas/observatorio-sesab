@@ -93,9 +93,10 @@ export async function onRequestPost(contexto: Contexto): Promise<Response> {
   const { request, env } = contexto;
   const url = new URL(request.url);
 
-  // Só a própria página: Origin (quando enviado) precisa ser o mesmo host da requisição.
+  // Só a própria página: navegadores sempre mandam Origin em POST (inclusive sendBeacon); sem ele, não conta.
   const origem = request.headers.get("Origin");
-  if (origem !== null) {
+  if (origem === null) return vazio();
+  {
     let hostOrigem = "";
     try {
       hostOrigem = new URL(origem).host;
@@ -118,8 +119,21 @@ export async function onRequestPost(contexto: Contexto): Promise<Response> {
 
   let corpo: Record<string, unknown>;
   try {
-    const texto = await request.text();
-    if (texto.length > LIMITE_CORPO) return new Response(null, { status: 413 });
+    // Lê no máximo LIMITE_CORPO bytes, mesmo sem Content-Length (envio em partes).
+    const leitor = request.body?.getReader();
+    const partes: Uint8Array[] = [];
+    let total = 0;
+    while (leitor) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > LIMITE_CORPO) { await leitor.cancel(); return new Response(null, { status: 413 }); }
+      partes.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let pos = 0;
+    for (const parte of partes) { bytes.set(parte, pos); pos += parte.byteLength; }
+    const texto = new TextDecoder().decode(bytes);
     const lido: unknown = JSON.parse(texto);
     if (!lido || typeof lido !== "object" || Array.isArray(lido)) return vazio();
     corpo = lido as Record<string, unknown>;

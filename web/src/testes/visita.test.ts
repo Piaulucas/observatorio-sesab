@@ -67,11 +67,11 @@ describe("Pages Function /api/visita", () => {
     expect(grande.writeDataPoint).not.toHaveBeenCalled();
   });
 
-  it("aceita pedido sem Origin e descarta JSON inválido", async () => {
+  it("ignora pedido sem Origin e descarta JSON inválido", async () => {
     const semOrigin = contexto({ p: "/" }, { headers: { Origin: "" } });
     semOrigin.ctx.request.headers.delete("Origin");
     expect((await onRequestPost(semOrigin.ctx)).status).toBe(204);
-    expect(semOrigin.writeDataPoint).toHaveBeenCalledTimes(1);
+    expect(semOrigin.writeDataPoint).not.toHaveBeenCalled();
     for (const ruim of ["não é json", "[1,2]", "null"]) {
       const { ctx, writeDataPoint } = contexto(ruim);
       expect((await onRequestPost(ctx)).status).toBe(204);
