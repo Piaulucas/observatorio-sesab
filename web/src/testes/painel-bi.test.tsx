@@ -342,7 +342,9 @@ describe("Painel BI — bases em credenciamento (decisão de 10/12/2026)", () =>
     render(
       <PainelCarregado dados={dados} municipios={municipios} macros={macros} />,
     );
-    expect(screen.getByText("Observatório das Remoções · SESAB", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Empresas de Remoção de Pacientes · Bahia", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Credenciamento SESAB nº 002/2013")).toBeInTheDocument();
+    expect(screen.getByText("Bases credenciadas e pagamentos aprovados, 2023–2026")).toBeInTheDocument();
     expect(document.querySelector(".numero-hoje")).toHaveTextContent("48");
     expect(document.querySelector(".mais-pendentes")).toHaveTextContent("+4");
     expect(document.querySelector(".rotulo-hoje")).toHaveTextContent("credenciadas hoje");

@@ -81,6 +81,12 @@ small {
   gap: 7px;
   margin-top: 3px;
 }
+.subtitulo span {
+  display: block;
+}
+.subtitulo span + span {
+  color: #a9bcd3;
+}
 .marca-bi {
   display: flex;
   align-items: center;

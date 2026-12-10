@@ -311,12 +311,15 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             </svg>
           </span>
           <span>
-            Observatório das Remoções · SESAB
+            Empresas de Remoção de Pacientes · Bahia
             <small>
               <svg className="bandeira" role="img" aria-label="Bandeira da Bahia">
                 <use href="#bandeira-ba" />
               </svg>
-              Credenciamento 002/2013
+              <span className="subtitulo">
+                <span>Credenciamento SESAB nº 002/2013</span>
+                <span>Bases credenciadas e pagamentos aprovados, {periodoCompleto}</span>
+              </span>
             </small>
           </span>
         </h1>

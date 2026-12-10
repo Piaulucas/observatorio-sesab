@@ -1,16 +1,16 @@
-# Observatório das Remoções — SESAB · Credenciamento 002/2013
+# Empresas de Remoção de Pacientes · Bahia — Credenciamento SESAB nº 002/2013
 
 **Análise da distribuição geográfica das empresas de remoção de pacientes do Credenciamento SESAB nº 002/2013 e dos pagamentos aprovados a elas na Bahia.**
 
 [**Acessar dashboard interativo**](https://observatorio-sesab.pages.dev/)
 
-[![Painel do Observatório das Remoções: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://observatorio-sesab.pages.dev/)
+[![Painel Empresas de Remoção de Pacientes · Bahia: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://observatorio-sesab.pages.dev/)
 
 <sub>Retrato de 10 de dezembro de 2026. Os números do site podem mudar a cada atualização.</sub>
 
 ## Sobre o projeto
 
-O Observatório das Remoções é um projeto independente de análise e visualização de dados públicos relacionados ao Credenciamento SESAB nº 002/2013.
+O painel Empresas de Remoção de Pacientes · Bahia é um projeto independente de análise e visualização de dados públicos relacionados ao Credenciamento SESAB nº 002/2013.
 
 O objetivo é acompanhar a evolução das empresas e bases credenciadas na Bahia, sua distribuição territorial e os pagamentos realizados pela Secretaria da Saúde do Estado da Bahia.
 
@@ -58,7 +58,7 @@ A cópia pública contém 110 agregados de pagamentos por CNPJ e ano, correspond
 
 ## Fontes de dados
 
-O Observatório utiliza informações de fontes oficiais, incluindo:
+O projeto utiliza informações de fontes oficiais, incluindo:
 
 - [Portal de Dados Abertos do Estado da Bahia](https://dados.ba.gov.br/dataset/pagamentos) — registros financeiros do FIPLAN.
 - Diário Oficial do Estado da Bahia (DOOL/EGBA) — atos e termos relacionados aos credenciamentos. O acervo e as evidências de conferência não integram este repositório.
@@ -84,7 +84,7 @@ A versão pública é estática. Um exportador Python copia campos permitidos e 
 
 ## Metodologia e limitações
 
-O Observatório das Remoções realiza análise estatística de dados públicos. Não constitui auditoria financeira individual nem ferramenta oficial da SESAB.
+O projeto realiza análise estatística de dados públicos. Não constitui auditoria financeira individual nem ferramenta oficial da SESAB.
 
 Algumas considerações relevantes:
 
@@ -115,4 +115,4 @@ O código deste repositório está sob a [licença MIT](LICENSE). A licença nã
 
 Desenvolvido por Lucas Almeida Piau Santana.
 
-[**Explorar o Observatório das Remoções**](https://observatorio-sesab.pages.dev/)
+[**Explorar o painel**](https://observatorio-sesab.pages.dev/)

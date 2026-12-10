@@ -1,4 +1,4 @@
-# Observatório das Remoções — SESAB · Credenciamento 002/2013
+# Empresas de Remoção de Pacientes · Bahia — Credenciamento SESAB nº 002/2013
 
 Documentação técnica complementar à [apresentação do projeto](../README.md).
 
