@@ -35,12 +35,12 @@ describe("Painel BI — dados públicos reais", () => {
       bases: 50,
       municipios: 26,
       empresas: 41,
-      centavos: 32110895038,
-      n: 1262,
+      centavos: 33526161953,
+      n: 1329,
     });
     expect(
       anos.map((ano) => basesDoRecorte(dados, { ...INICIAL, ano }).length),
-    ).toEqual([14, 20, 30, 45]);
+    ).toEqual([14, 20, 30, 46]);
     expect(anos).toEqual([2023, 2024, 2025, 2026]);
     for (const ano of anos)
       expect(numeros(dados, { ...INICIAL, ano }).centavos).toBe(

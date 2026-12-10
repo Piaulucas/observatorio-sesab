@@ -6,7 +6,7 @@
 
 [![Painel do Observatório das Remoções: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://observatorio-sesab.pages.dev/)
 
-<sub>Retrato de 29 de novembro de 2026. Os números do site podem mudar a cada atualização.</sub>
+<sub>Retrato de 10 de dezembro de 2026. Os números do site podem mudar a cada atualização.</sub>
 
 ## Sobre o projeto
 
@@ -43,18 +43,18 @@ O retrato publicado cobre **2023–2026**, como o Painel de Pagamentos do Portal
 | Indicador | Quantidade |
 |---|---:|
 | Empresas cadastradas | 41 |
-| Empresas com pagamento aprovado no período | 38 |
+| Empresas com pagamento aprovado no período | 39 |
 | Bases cadastradas | 50 |
 | Municípios identificados | 26 |
-| Pagamentos aprovados | 1.262 |
-| Valor aprovado | R$ 321.108.950,38 |
+| Pagamentos aprovados | 1.329 |
+| Valor aprovado | R$ 335.261.619,53 |
 | Período dos pagamentos | 2023–2026 |
 
 *Somam somente os pagamentos aprovados na conferência; os que aguardam revisão e os excluídos ficam de fora. O valor é o de remoção do Credenciamento 002/2013, menor que o total por recebedor no portal, que não separa credenciamento. O ano de 2026 está incompleto.*
 
 Cada base é identificada pelo CNPJ completo. As empresas são agrupadas pela raiz de oito dígitos do CNPJ, sem presumir grupo econômico ou vínculos entre pessoas jurídicas distintas. Os filtros territoriais associam pagamentos às bases somente pelo CNPJ completo.
 
-A cópia pública contém 109 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.262 pagamentos aprovados.
+A cópia pública contém 110 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.329 pagamentos aprovados.
 
 ## Fontes de dados
 
@@ -65,7 +65,7 @@ O Observatório utiliza informações de fontes oficiais, incluindo:
 - Secretaria da Saúde do Estado da Bahia (PDR 2026) — informações territoriais e regionalização da saúde.
 - Instituto Brasileiro de Geografia e Estatística (IBGE) — dados e malhas geográficas. As malhas derivadas publicadas estão separadas dos dados financeiros.
 
-A versão atual utiliza uma cópia dos dados financeiros obtida em 6 de novembro de 2026, com pagamentos de janeiro de 2023 a 28 de outubro de 2026.
+A versão atual utiliza uma cópia dos dados financeiros obtida em 10 de dezembro de 2026 (atualizada pelo portal em 9 de dezembro), com pagamentos de janeiro de 2023 a 3 de dezembro de 2026.
 
 Os pagamentos são apresentados pelo ano de efetivação, independentemente do período em que o serviço foi realizado.
 
