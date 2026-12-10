@@ -23,6 +23,7 @@
   "scripts/publico/guarda_publico.py",
   "scripts/publico/preparar_metricas.py",
   "scripts/publico/publicar_pages.sh",
+  "scripts/publico/situacao_doe.json",
   "uv.lock",
   "web/package-lock.json",
   "web/package.json",

@@ -1,4 +1,4 @@
-import type { BasePublica, DadosPublicos } from "../agregar";
+import type { BasePublica, DadosPublicos, EmCredenciamento } from "../agregar";
 export interface FiltrosBI {
   ano: number | null;
   macro: string | null;
@@ -145,3 +145,22 @@ export function numeros(d: DadosPublicos, f: FiltrosBI) {
     ),
   };
 }
+
+// ---------------------------------------------------------------- situação atual (DOE, decisão de 10/12/2026)
+const noRecorte = (macro: string | null | undefined, cod: string | null | undefined, cnpj: string, f: FiltrosBI) =>
+  (!f.macro || (macro || "fora_da_bahia") === f.macro) &&
+  (!f.cidade || cod === f.cidade) &&
+  (!f.empresa || raiz(cnpj) === f.empresa);
+/** Bases com termo vigente (cadastro menos as encerradas), no recorte de território e empresa; o ano não se aplica. */
+export const credenciadasHoje = (dados: DadosPublicos, f: FiltrosBI) => {
+  const doRecorte = dados.bases.filter((b) => noRecorte(b.territorio.macro_id, b.territorio.cod_ibge, b.cnpj, f));
+  return { hoje: doRecorte.filter((b) => b.situacao !== "encerrada").length, cadastro: doRecorte.length };
+};
+/** Habilitadas no DOE sem termo de adesão, no recorte de território e empresa. Nunca entram em total nenhum. */
+export const emCredenciamento = (dados: DadosPublicos, f: FiltrosBI): EmCredenciamento[] =>
+  (dados.em_credenciamento ?? [])
+    .filter((e) => noRecorte(e.macro_id, e.cod_ibge, e.cnpj, f))
+    .sort((a, b) => a.habilitada_em.localeCompare(b.habilitada_em));
+export const dataBR = (iso: string) => iso.split("-").reverse().join("/");
+export const diasDesde = (iso: string, hoje: string) =>
+  Math.round((Date.parse(hoje) - Date.parse(iso)) / 864e5);
