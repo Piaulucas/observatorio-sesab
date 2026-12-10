@@ -1,16 +1,16 @@
-# Observatório SESAB
+# Observatório das Remoções — SESAB · Credenciamento 002/2013
 
-**Análise da distribuição geográfica de empresas credenciadas e dos pagamentos públicos relacionados ao transporte terrestre de pacientes na Bahia.**
+**Análise da distribuição geográfica das empresas de remoção de pacientes do Credenciamento SESAB nº 002/2013 e dos pagamentos aprovados a elas na Bahia.**
 
 [**Acessar dashboard interativo**](https://observatorio-sesab.pages.dev/)
 
-[![Painel do Observatório SESAB: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://observatorio-sesab.pages.dev/)
+[![Painel do Observatório das Remoções: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://observatorio-sesab.pages.dev/)
 
-<sub>Retrato de 27 de novembro de 2026. Os números do site podem mudar a cada atualização.</sub>
+<sub>Retrato de 29 de novembro de 2026. Os números do site podem mudar a cada atualização.</sub>
 
 ## Sobre o projeto
 
-O Observatório SESAB é um projeto independente de análise e visualização de dados públicos relacionados ao Credenciamento SESAB nº 002/2013.
+O Observatório das Remoções é um projeto independente de análise e visualização de dados públicos relacionados ao Credenciamento SESAB nº 002/2013.
 
 O objetivo é acompanhar a evolução das empresas e bases credenciadas na Bahia, sua distribuição territorial e os pagamentos realizados pela Secretaria da Saúde do Estado da Bahia.
 
@@ -43,18 +43,18 @@ O retrato publicado cobre **2023–2026**, como o Painel de Pagamentos do Portal
 | Indicador | Quantidade |
 |---|---:|
 | Empresas cadastradas | 41 |
-| Empresas com pagamento aprovado no período | 36 |
+| Empresas com pagamento aprovado no período | 38 |
 | Bases cadastradas | 50 |
 | Municípios identificados | 26 |
-| Pagamentos aprovados | 1.114 |
-| Valor aprovado | R$ 282.758.196,74 |
+| Pagamentos aprovados | 1.262 |
+| Valor aprovado | R$ 321.108.950,38 |
 | Período dos pagamentos | 2023–2026 |
 
 *Somam somente os pagamentos aprovados na conferência; os que aguardam revisão e os excluídos ficam de fora. O valor é o de remoção do Credenciamento 002/2013, menor que o total por recebedor no portal, que não separa credenciamento. O ano de 2026 está incompleto.*
 
 Cada base é identificada pelo CNPJ completo. As empresas são agrupadas pela raiz de oito dígitos do CNPJ, sem presumir grupo econômico ou vínculos entre pessoas jurídicas distintas. Os filtros territoriais associam pagamentos às bases somente pelo CNPJ completo.
 
-A cópia pública contém 100 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.114 pagamentos aprovados.
+A cópia pública contém 109 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.262 pagamentos aprovados.
 
 ## Fontes de dados
 
@@ -84,7 +84,7 @@ A versão pública é estática. Um exportador Python copia campos permitidos e 
 
 ## Metodologia e limitações
 
-O Observatório realiza análise estatística de dados públicos. Não constitui auditoria financeira individual nem ferramenta oficial da SESAB.
+O Observatório das Remoções realiza análise estatística de dados públicos. Não constitui auditoria financeira individual nem ferramenta oficial da SESAB.
 
 Algumas considerações relevantes:
 
@@ -115,4 +115,4 @@ O código deste repositório está sob a [licença MIT](LICENSE). A licença nã
 
 Desenvolvido por Lucas Almeida Piau Santana.
 
-[**Explorar o Observatório SESAB**](https://observatorio-sesab.pages.dev/)
+[**Explorar o Observatório das Remoções**](https://observatorio-sesab.pages.dev/)

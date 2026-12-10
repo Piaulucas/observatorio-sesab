@@ -59,3 +59,5 @@ web/tsconfig.publico.json	Código, testes e dependências da versão pública
 web/vite.portfolio.config.ts	Código, testes e dependências da versão pública
 web/vite.publico.config.ts	Código, testes e dependências da versão pública
 web/vitest.publico.config.ts	Código, testes e dependências da versão pública
+.github/workflows/publicar.yml	Confere, testa, monta e publica o painel no Cloudflare Pages a cada merge no main
+scripts/publico/preparar_metricas.py	Acrescenta o contador público de visitas ao build

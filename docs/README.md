@@ -1,4 +1,4 @@
-# Observatório SESAB
+# Observatório das Remoções — SESAB · Credenciamento 002/2013
 
 Documentação técnica complementar à [apresentação do projeto](../README.md).
 
@@ -14,7 +14,7 @@ A pergunta que orienta o projeto é: **como a ampliação do cadastro de empresa
 
 O painel combina totais do período, filtros por ano, macrorregião e empresa, mapa das bases por município, ranking empresarial e lista de bases por cidade. Base é o cadastro de um CNPJ completo; empresa é a raiz de oito dígitos. O agrupamento não presume grupo econômico. Os filtros territoriais associam pagamentos ao cadastro somente pelo CNPJ completo.
 
-A cópia pública cobre 2023–2026 e inclui 50 bases e 100 agregados de pagamentos por CNPJ e ano. Esses agregados representam 1.114 pagamentos aprovados e R$ 282.758.196,74 em valores nominais. São números do retrato publicado em 27/11/2026, não totais de toda a SESAB. A fonte cobre pagamentos do período até 28/10/2026; 2026 é parcial.
+A cópia pública cobre 2023–2026 e inclui 50 bases e 109 agregados de pagamentos por CNPJ e ano. Esses agregados representam 1.262 pagamentos aprovados e R$ 321.108.950,38 em valores nominais. São números do retrato publicado em 29/11/2026, não totais de toda a SESAB. A fonte cobre pagamentos do período até 28/10/2026; 2026 é parcial.
 
 ## Fontes e limitações
 
@@ -31,6 +31,14 @@ O mapa usa o município cadastral da base: não demonstra local de execução ne
 A versão pública usa React, TypeScript e Vite, com o mapa desenhado em SVG sobre as malhas do IBGE. Um exportador Python copia campos permitidos e agrega pagamentos por CNPJ e ano; a soma é conferida em centavos. O navegador calcula os filtros sobre esse JSON. O build estático do Cloudflare Pages dispensa acesso ao PostgreSQL e à aplicação administrativa.
 
 O repositório contém uma seleção do código necessário para essa versão: interface pública, agregação em Python e TypeScript, exportação, guarda do pacote e testes. O ambiente operacional completo, a API administrativa, as migrações e o pipeline histórico permanecem fora desta publicação.
+
+## Atualizar e publicar
+
+O GitHub é a única versão do painel público. Para atualizar:
+
+1. Gerar localmente o JSON dos pagamentos aprovados (`web/publico/estatico/dados/observatorio.json`), a partir do ambiente operacional.
+2. Abrir um pull request com o JSON e os totais conferidos em `web/src/testes/painel-bi.test.tsx`. O workflow `.github/workflows/publicar.yml` confere a lista de arquivos, roda os testes, monta o site e passa a guarda do pacote, sem publicar.
+3. Ao mesclar no `main`, o mesmo workflow publica no Cloudflare Pages. Para isso, o repositório precisa dos segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. Sem eles, o site é montado e conferido, mas não é publicado.
 
 ## Executar a versão pública
 
