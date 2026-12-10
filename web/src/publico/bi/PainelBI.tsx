@@ -453,9 +453,8 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
               ← Ver toda a Bahia
             </button>
           )}
-          <p className="legenda">
-            Bolha = bases por município do CNPJ.
-            {totalPendentes > 0 && (
+          {totalPendentes > 0 && (
+            <div className="legenda">
               <label className="leg-pendente">
                 <input
                   type="checkbox"
@@ -463,19 +462,14 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
                   onChange={(e) => setMostrarPend(e.target.checked)}
                 />
                 <span className="anel" aria-hidden="true" />
-                Em credenciamento: habilitada no DOE, aguardando termo de adesão. Ainda não opera e não entra nos totais.
+                <span>
+                  <b>Em credenciamento</b>
+                  <br />
+                  Habilitada no DOE, aguardando termo de adesão. Ainda não opera e não entra nos totais.
+                </span>
               </label>
-            )}
-            <span className="autoria">
-              Projeto independente, sem vínculo com o Governo da Bahia ou a SESAB.
-              <br />
-              Criado por Lucas Almeida Piau Santana
-              <br />
-              <a href="https://github.com/Piaulucas/observatorio-sesab" target="_blank" rel="noopener noreferrer">
-                Código no GitHub
-              </a>
-            </span>
-          </p>
+            </div>
+          )}
         </section>
         <aside className="lado" aria-label="Empresas e bases">
           <div className="lado-cabecalho">
@@ -610,6 +604,15 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
           <footer className="fonte">
             Fonte: {dados.cobertura.fonte}, até {dados.cobertura.fim.split("-").reverse().join("/")}{" "}
             {anos.length ? `(${anos.at(-1)} parcial).` : "(sem pagamentos no recorte)."} Mapa: IBGE e PDR 2026.
+            <span className="autoria">
+              Projeto independente, sem vínculo com o Governo da Bahia ou a SESAB.
+              <br />
+              Criado por Lucas Almeida Piau Santana
+              <br />
+              <a href="https://github.com/Piaulucas/observatorio-sesab" target="_blank" rel="noopener noreferrer">
+                Código no GitHub
+              </a>
+            </span>
           </footer>
         </aside>
       </div>

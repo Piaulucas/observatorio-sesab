@@ -323,24 +323,33 @@ small {
   color: var(--muted);
   font-size: clamp(11.5px, 0.65vw, 15px);
 }
-.legenda .autoria {
+.fonte .autoria {
   display: block;
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--line);
 }
-.legenda .autoria a {
+.fonte .autoria a {
   color: var(--blue);
   white-space: nowrap;
 }
 .legenda {
   position: absolute;
-  left: 24px;
+  right: 24px;
   bottom: 18px;
-  font-size: 11px;
+  max-width: 250px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
   color: var(--muted);
-  width: var(--quadro);
-  line-height: 1.5;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.legenda b {
+  color: var(--ink);
+  font-weight: 600;
 }
 .voltar-mapa {
   position: absolute;
@@ -716,7 +725,7 @@ small {
     margin: 12px 4px 0;
     width: auto;
     max-width: none;
-    font-size: 10px;
+    font-size: 11px;
   }
   .voltar-mapa {
     position: static;
@@ -769,7 +778,6 @@ small {
   display: flex;
   gap: 6px;
   align-items: flex-start;
-  margin-top: 4px;
   cursor: pointer;
 }
 .leg-pendente input {
