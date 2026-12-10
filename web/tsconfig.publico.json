@@ -25,6 +25,9 @@
     "src/vite-env.d.ts",
     "src/testes/publico.test.ts",
     "src/testes/preparar.ts",
-    "src/testes/painel-bi.test.tsx"
+    "src/testes/painel-bi.test.tsx",
+    "src/testes/contador.test.ts",
+    "src/testes/visita.test.ts",
+    "functions"
   ]
 }

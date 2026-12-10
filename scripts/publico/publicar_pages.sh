@@ -9,4 +9,6 @@ DIST="$RAIZ/web/dist-publico"
 "$RAIZ/.venv/bin/python" "$RAIZ/scripts/publico/guarda_publico.py" "$DIST"
 # Não cria projeto: só publica se ele já existir na conta autenticada.
 npx --yes wrangler@4 pages project list | grep -qw -- "$PROJETO" || { echo "Projeto $PROJETO não encontrado na conta."; exit 1; }
-npx --yes wrangler@4 pages deploy "$DIST" --project-name "$PROJETO" --branch main --commit-dirty=true
+# Roda em web/ para levar junto web/functions/ (contador /api/visita) e web/wrangler.toml (binding VISITAS).
+cd "$RAIZ/web"
+npx --yes wrangler@4 pages deploy dist-publico --project-name "$PROJETO" --branch main --commit-dirty=true

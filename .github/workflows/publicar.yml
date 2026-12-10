@@ -60,6 +60,8 @@ jobs:
 
       - name: Publicar no Cloudflare Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        # Roda em web/ para o wrangler levar junto web/functions/ (contador /api/visita) e web/wrangler.toml (binding VISITAS).
+        working-directory: web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -68,6 +70,6 @@ jobs:
             echo "::warning::Segredos do Cloudflare ainda não cadastrados: site montado e conferido, mas NÃO publicado."
             exit 0
           fi
-          npx --yes wrangler@4 pages deploy web/dist-publico \
+          npx --yes wrangler@4 pages deploy dist-publico \
             --project-name "$PROJETO_PAGES" --branch main \
             --commit-hash "$GITHUB_SHA" --commit-message "$(git log -1 --format=%s)"
