@@ -96,13 +96,18 @@ export function PainelBI() {
 }
 export function PainelCarregado({ dados, municipios, macros }: Recursos) {
   const detalheAberto = useRef<HTMLLIElement | null>(null);
-  const [f, setF] = useState<FiltrosBI>(INICIAL),
-    [modo, setModo] = useState<"ranking" | "lista">("ranking"),
-    [todas, setTodas] = useState(false);
   const anos = useMemo(
     () => [...new Set(dados.pagamentos.map((p) => p.ano))].sort(),
     [dados],
   );
+  // Abre no ano mais recente (decisão do responsável, 10/12/2026); "2023–2026" segue disponível no filtro.
+  const inicial = useMemo<FiltrosBI>(
+    () => ({ ...INICIAL, ano: anos.at(-1) ?? null }),
+    [anos],
+  );
+  const [f, setF] = useState<FiltrosBI>(inicial),
+    [modo, setModo] = useState<"ranking" | "lista">("ranking"),
+    [todas, setTodas] = useState(false);
   const periodoCompleto = anos.length
     ? `${anos[0]}–${anos.at(-1)}`
     : "Sem pagamentos no recorte";
@@ -366,11 +371,11 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
                 ))}
             </select>
           </label>
-          {(f.ano || f.macro || f.empresa || f.cidade) && (
+          {(f.ano !== inicial.ano || f.macro || f.empresa || f.cidade) && (
             <button
               className="limpar"
               onClick={() => {
-                setF(INICIAL);
+                setF(inicial);
                 setModo("ranking");
               }}
             >

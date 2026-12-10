@@ -127,6 +127,12 @@ describe("Painel BI — interações", () => {
     );
     expect(screen.queryByText("NÃO validados")).toBeNull();   // aviso retirado a pedido do responsável (26/11/2026)
     expect(screen.getByRole("img", { name: "Bandeira da Bahia" })).toBeInTheDocument();
+    // Abre no ano mais recente (decisão de 10/12/2026), sem botão de limpar; 2023–2026 continua no filtro.
+    expect(screen.getByLabelText("Ano")).toHaveValue("2026");
+    expect(document.querySelector(".numero-bases")).toHaveTextContent("46");
+    expect(screen.queryByRole("button", { name: "Limpar filtros" })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Ano"), { target: { value: "" } });
+    expect(document.querySelector(".numero-bases")).toHaveTextContent("50");
     fireEvent.change(screen.getByLabelText("Ano"), {
       target: { value: "2024" },
     });
@@ -171,7 +177,8 @@ describe("Painel BI — interações", () => {
       screen.getByRole("heading", { name: "Empresas que mais receberam" }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
-    expect(document.querySelector(".numero-bases")).toHaveTextContent("50");
+    expect(screen.getByLabelText("Ano")).toHaveValue("2026");
+    expect(document.querySelector(".numero-bases")).toHaveTextContent("46");
   });
   it("recorte vazio e fora da Bahia preservam a semântica", () => {
     render(
@@ -218,7 +225,7 @@ describe("Painel BI — carregamento público", () => {
       render(<PainelBI />);
       expect(screen.getByRole("status")).toHaveTextContent("Carregando");
       await waitFor(() =>
-        expect(document.querySelector(".numero-bases")).toHaveTextContent("50"),
+        expect(document.querySelector(".numero-bases")).toHaveTextContent("46"),
       );
       expect(fetchMock.mock.calls.map((c) => c[0])).toEqual([
         "/dados/observatorio.json",
@@ -253,7 +260,7 @@ describe("Painel BI — carregamento público", () => {
       );
       fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
       await waitFor(() =>
-        expect(document.querySelector(".numero-bases")).toHaveTextContent("50"),
+        expect(document.querySelector(".numero-bases")).toHaveTextContent("46"),
       );
     } finally {
       fetchMock.mockRestore();
@@ -328,6 +335,6 @@ describe("Painel BI — regressões da revisão independente", () => {
       />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Mapa indisponível");
-    expect(document.querySelector(".numero-bases")).toHaveTextContent("50");
+    expect(document.querySelector(".numero-bases")).toHaveTextContent("46");
   });
 });
