@@ -111,7 +111,6 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
   );
   const [f, setF] = useState<FiltrosBI>(inicial),
     [modo, setModo] = useState<"ranking" | "lista" | "pendentes">("ranking"),
-    [mostrarPend, setMostrarPend] = useState(true),
     [todas, setTodas] = useState(false);
   const periodoCompleto = anos.length
     ? `${anos[0]}–${anos.at(-1)}`
@@ -121,10 +120,14 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
   const bases = basesDoRecorte(dados, f),
     ns = numeros(dados, f),
     cidades = porCidade(bases),
-    situacao = credenciadasHoje(dados, f),
-    pendentes = emCredenciamento(dados, f),
-    totalPendentes = (dados.em_credenciamento ?? []).length,
+    anoAtual = anos.at(-1) ?? null,
+    // Em credenciamento é situação de hoje: some quando o filtro está num ano anterior (decisão de 10/12/2026).
+    atual = !f.ano || f.ano === anoAtual,
+    situacao = credenciadasHoje(dados, f, anoAtual),
+    pendentes = atual ? emCredenciamento(dados, f) : [],
+    totalPendentes = atual ? (dados.em_credenciamento ?? []).length : 0,
     conferidoEm = dados.situacao_conferida_em ?? dados.cobertura.fim;
+  if (modo === "pendentes" && !totalPendentes) setModo("ranking");
   const empresas = ranking(dados, f),
     selecionada = opcoesEmpresas.find((e) => e.raiz === f.empresa);
   useEffect(() => {
@@ -308,12 +311,15 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             </svg>
           </span>
           <span>
-            Observatório das Remoções · SESAB
+            Empresas de Remoção de Pacientes · Bahia
             <small>
               <svg className="bandeira" role="img" aria-label="Bandeira da Bahia">
                 <use href="#bandeira-ba" />
               </svg>
-              Credenciamento 002/2013
+              <span className="subtitulo">
+                <span>Credenciamento SESAB nº 002/2013</span>
+                <span>Bases credenciadas e pagamentos aprovados, {periodoCompleto}</span>
+              </span>
             </small>
           </span>
         </h1>
@@ -398,21 +404,15 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
           <div className="flutua" aria-live="polite">
             <span className="indicador-titulo">Bases credenciadas</span>
             <div className="hoje">
-              <div>
-                <strong className="numero-hoje">{situacao.hoje}</strong>
-                <small>credenciadas hoje</small>
-              </div>
+              <strong className="numero-hoje">{situacao.hoje}</strong>
+              <small className="rotulo-hoje">{atual ? "credenciadas hoje" : `credenciadas em 31/12/${f.ano}`}</small>
               {pendentes.length > 0 && (
-                <div className="mais-pendentes">
-                  <strong>+{pendentes.length}</strong>
-                  <small>em credenciamento</small>
-                </div>
+                <>
+                  <strong className="mais-pendentes">+{pendentes.length}</strong>
+                  <small className="rotulo-pendentes">em credenciamento</small>
+                </>
               )}
             </div>
-            <small className="cadastro">
-              {situacao.cadastro} no cadastro desde 2013
-              {situacao.cadastro > situacao.hoje ? " (inclui encerradas)" : ""}
-            </small>
             <strong className="numero-bases">{ns.bases}</strong>
             <small>
               {selecionada
@@ -448,7 +448,7 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             filtros={f}
             selecionar={escolherCidade}
             voltar={voltar}
-            pendentes={mostrarPend ? pendentes : []}
+            pendentes={pendentes}
             verPendentes={() => {
               setF((a) => ({ ...a, cidade: null }));
               setModo("pendentes");
@@ -459,29 +459,23 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
               ← Ver toda a Bahia
             </button>
           )}
-          <p className="legenda">
-            Bolha = bases por município do CNPJ.
-            {totalPendentes > 0 && (
-              <label className="leg-pendente">
-                <input
-                  type="checkbox"
-                  checked={mostrarPend}
-                  onChange={(e) => setMostrarPend(e.target.checked)}
-                />
-                <span className="anel" aria-hidden="true" />
-                Em credenciamento: habilitada no DOE, aguardando termo de adesão. Ainda não opera e não entra nos totais.
-              </label>
-            )}
-            <span className="autoria">
-              Projeto independente, sem vínculo com o Governo da Bahia ou a SESAB.
-              <br />
-              Criado por Lucas Almeida Piau Santana
-              <br />
-              <a href="https://github.com/Piaulucas/observatorio-sesab" target="_blank" rel="noopener noreferrer">
-                Código no GitHub
-              </a>
+          <div className="legenda" aria-label="Legenda do mapa">
+            <span className="leg-item">
+              <span className="ponto" aria-hidden="true" />
+              <span>
+                <b>Base credenciada</b> · o número indica quantas bases há no município
+              </span>
             </span>
-          </p>
+            {totalPendentes > 0 && (
+              <span className="leg-item">
+                <span className="anel" aria-hidden="true" />
+                <span>
+                  <b>Em credenciamento</b> · habilitada no DOE, aguardando termo de adesão. Ainda não opera e não
+                  entra nos totais.
+                </span>
+              </span>
+            )}
+          </div>
         </section>
         <aside className="lado" aria-label="Empresas e bases">
           <div className="lado-cabecalho">
@@ -616,9 +610,10 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
           <footer className="fonte">
             Fonte: {dados.cobertura.fonte}, até {dados.cobertura.fim.split("-").reverse().join("/")}{" "}
             {anos.length ? `(${anos.at(-1)} parcial).` : "(sem pagamentos no recorte)."} Mapa: IBGE e PDR 2026.
-            <span className="aviso-valor">
-              O valor é menor que o total por recebedor no portal: soma só remoções aprovadas. Ainda há remoções em análise
-              para confirmar se pertencem ao credenciamento.
+            <span className="autoria">
+              Projeto independente, sem vínculo com o Governo da Bahia ou a SESAB.
+              <br />
+              Criado por Lucas Almeida Piau Santana
             </span>
           </footer>
         </aside>

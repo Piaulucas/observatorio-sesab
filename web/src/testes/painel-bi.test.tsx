@@ -137,11 +137,10 @@ describe("Painel BI — interações", () => {
       target: { value: "2024" },
     });
     expect(document.querySelector(".numero-bases")).toHaveTextContent("20");
-    expect(screen.getByText(/menor que o total por recebedor no portal/)).toBeInTheDocument();
-    expect(screen.getByText(/Ainda há remoções em análise/)).toBeInTheDocument();
+    expect(screen.queryByText(/menor que o total por recebedor no portal/)).toBeNull();
     expect(screen.getByText("Só aprovados de remoção do 002/2013")).toBeInTheDocument();
     expect(screen.getByText(/Projeto independente, sem vínculo.*Criado por Lucas Almeida Piau Santana/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Código no GitHub" })).toHaveAttribute("href", "https://github.com/Piaulucas/observatorio-sesab");
+    expect(screen.queryByRole("link", { name: "Código no GitHub" })).toBeNull();
     fireEvent.change(screen.getByLabelText("Empresa"), {
       target: { value: "32788063" },
     });
@@ -339,14 +338,18 @@ describe("Painel BI — regressões da revisão independente", () => {
   });
 });
 describe("Painel BI — bases em credenciamento (decisão de 10/12/2026)", () => {
-  it("cartão: 48 credenciadas hoje, +4 em credenciamento, 50 no cadastro; pendentes fora dos totais", () => {
+  it("cartão: 48 credenciadas hoje, +4 em credenciamento; pendentes fora dos totais", () => {
     render(
       <PainelCarregado dados={dados} municipios={municipios} macros={macros} />,
     );
-    expect(screen.getByText("Observatório das Remoções · SESAB", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Empresas de Remoção de Pacientes · Bahia", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Credenciamento SESAB nº 002/2013")).toBeInTheDocument();
+    expect(screen.getByText("Bases credenciadas e pagamentos aprovados, 2023–2026")).toBeInTheDocument();
     expect(document.querySelector(".numero-hoje")).toHaveTextContent("48");
     expect(document.querySelector(".mais-pendentes")).toHaveTextContent("+4");
-    expect(document.querySelector(".cadastro")).toHaveTextContent("50 no cadastro desde 2013 (inclui encerradas)");
+    expect(document.querySelector(".rotulo-hoje")).toHaveTextContent("credenciadas hoje");
+    expect(document.querySelector(".rotulo-pendentes")).toHaveTextContent("em credenciamento");
+    expect(document.querySelector(".cadastro")).toBeNull();
     expect(document.querySelectorAll(".mapa .pendente")).toHaveLength(4);
     // pendentes nunca entram nos agregados nem nas bases
     const pend = new Set((dados.em_credenciamento ?? []).map((e) => e.cnpj));
@@ -354,7 +357,7 @@ describe("Painel BI — bases em credenciamento (decisão de 10/12/2026)", () =>
     expect(dados.bases.some((b) => pend.has(b.cnpj))).toBe(false);
     expect(document.querySelector(".numero-bases")).toHaveTextContent("46");
   });
-  it("aba lista as próximas bases com etapa e DOE; ocultar tira os anéis do mapa", () => {
+  it("aba lista as próximas bases com etapa e DOE; legenda sem caixa de marcar", () => {
     render(
       <PainelCarregado dados={dados} municipios={municipios} macros={macros} />,
     );
@@ -366,8 +369,10 @@ describe("Painel BI — bases em credenciamento (decisão de 10/12/2026)", () =>
     expect(itens[0]).toHaveTextContent("Habilitada 28/08/2026");
     expect(itens[0]).toHaveTextContent("Sem termo há 104 dias");
     expect(itens[0].querySelector("a")).toHaveAttribute("href", expect.stringContaining("22453#e:22453/p:71"));
-    fireEvent.click(screen.getByRole("checkbox"));
-    expect(document.querySelectorAll(".mapa .pendente")).toHaveLength(0);
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(document.querySelector(".legenda")).toHaveTextContent("Base credenciada");
+    expect(document.querySelector(".legenda")).toHaveTextContent("Em credenciamento");
+    expect(document.querySelectorAll(".mapa .pendente")).toHaveLength(4);
   });
   it("filtro de macrorregião recorta credenciadas e pendentes (Oeste: Via Medi)", () => {
     render(
@@ -379,5 +384,25 @@ describe("Painel BI — bases em credenciamento (decisão de 10/12/2026)", () =>
     fireEvent.change(screen.getByLabelText("Macrorregião"), { target: { value: "norte" } });
     expect(document.querySelector(".mais-pendentes")).toBeNull();
     expect(document.querySelector(".numero-hoje")).toHaveTextContent("3");
+  });
+  it("ano anterior: credenciadas em 31/12 daquele ano, sem as bases em credenciamento", () => {
+    render(
+      <PainelCarregado dados={dados} municipios={municipios} macros={macros} />,
+    );
+    for (const [ano, n] of [["2023", "17"], ["2024", "21"], ["2025", "30"]]) {
+      fireEvent.change(screen.getByLabelText("Ano"), { target: { value: ano } });
+      expect(document.querySelector(".numero-hoje")).toHaveTextContent(n);
+      expect(document.querySelector(".rotulo-hoje")).toHaveTextContent(`credenciadas em 31/12/${ano}`);
+      expect(document.querySelector(".mais-pendentes")).toBeNull();
+      expect(document.querySelectorAll(".mapa .pendente")).toHaveLength(0);
+      expect(screen.queryByRole("button", { name: /Em credenciamento/ })).toBeNull();
+      expect(document.querySelector(".legenda")).not.toHaveTextContent("Em credenciamento");
+    }
+    fireEvent.change(screen.getByLabelText("Ano"), { target: { value: "" } });
+    expect(document.querySelector(".numero-hoje")).toHaveTextContent("48");
+    expect(document.querySelector(".mais-pendentes")).toHaveTextContent("+4");
+    fireEvent.change(screen.getByLabelText("Ano"), { target: { value: "2026" } });
+    expect(document.querySelector(".rotulo-hoje")).toHaveTextContent("credenciadas hoje");
+    expect(document.querySelectorAll(".mapa .pendente")).toHaveLength(4);
   });
 });

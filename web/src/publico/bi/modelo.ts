@@ -151,10 +151,27 @@ const noRecorte = (macro: string | null | undefined, cod: string | null | undefi
   (!f.macro || (macro || "fora_da_bahia") === f.macro) &&
   (!f.cidade || cod === f.cidade) &&
   (!f.empresa || raiz(cnpj) === f.empresa);
-/** Bases com termo vigente (cadastro menos as encerradas), no recorte de território e empresa; o ano não se aplica. */
-export const credenciadasHoje = (dados: DadosPublicos, f: FiltrosBI) => {
+/**
+ * Bases credenciadas no recorte de território e empresa (decisão do responsável, 10/12/2026).
+ * Ano atual ou "todos os anos": situação de hoje (cadastro menos as encerradas).
+ * Ano anterior: bases com termo até 31/12 daquele ano e ainda não encerradas nessa data. Sem data do primeiro ato,
+ * vale o ano do primeiro pagamento.
+ */
+export const credenciadasHoje = (dados: DadosPublicos, f: FiltrosBI, anoAtual: number | null = null) => {
   const doRecorte = dados.bases.filter((b) => noRecorte(b.territorio.macro_id, b.territorio.cod_ibge, b.cnpj, f));
-  return { hoje: doRecorte.filter((b) => b.situacao !== "encerrada").length, cadastro: doRecorte.length };
+  if (!f.ano || anoAtual === null || f.ano >= anoAtual)
+    return { hoje: doRecorte.filter((b) => b.situacao !== "encerrada").length, cadastro: doRecorte.length };
+  const fim = `${f.ano}-12-31`;
+  const primeiroPagamento = new Map<string, number>();
+  for (const p of dados.pagamentos)
+    primeiroPagamento.set(p.cnpj, Math.min(p.ano, primeiroPagamento.get(p.cnpj) ?? p.ano));
+  const inicio = (b: (typeof doRecorte)[number]) =>
+    b.primeiro_ato ?? (primeiroPagamento.has(b.cnpj) ? `${primeiroPagamento.get(b.cnpj)}-01-01` : null);
+  const naData = doRecorte.filter((b) => {
+    const i = inicio(b);
+    return i !== null && i <= fim && (!b.encerrada_em || b.encerrada_em > fim);
+  });
+  return { hoje: naData.length, cadastro: doRecorte.length };
 };
 /** Habilitadas no DOE sem termo de adesão, no recorte de território e empresa. Nunca entram em total nenhum. */
 export const emCredenciamento = (dados: DadosPublicos, f: FiltrosBI): EmCredenciamento[] =>
