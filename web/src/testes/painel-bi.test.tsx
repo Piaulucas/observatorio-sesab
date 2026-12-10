@@ -35,12 +35,12 @@ describe("Painel BI — dados públicos reais", () => {
       bases: 50,
       municipios: 26,
       empresas: 41,
-      centavos: 30426297937,
-      n: 1201,
+      centavos: 32110895038,
+      n: 1262,
     });
     expect(
       anos.map((ano) => basesDoRecorte(dados, { ...INICIAL, ano }).length),
-    ).toEqual([14, 19, 29, 43]);
+    ).toEqual([14, 20, 30, 45]);
     expect(anos).toEqual([2023, 2024, 2025, 2026]);
     for (const ano of anos)
       expect(numeros(dados, { ...INICIAL, ano }).centavos).toBe(
@@ -130,7 +130,7 @@ describe("Painel BI — interações", () => {
     fireEvent.change(screen.getByLabelText("Ano"), {
       target: { value: "2024" },
     });
-    expect(document.querySelector(".numero-bases")).toHaveTextContent("19");
+    expect(document.querySelector(".numero-bases")).toHaveTextContent("20");
     expect(screen.getByText(/menor que o total por recebedor no portal/)).toBeInTheDocument();
     expect(screen.getByText(/Ainda há remoções em análise/)).toBeInTheDocument();
     expect(screen.getByText("Só aprovados de remoção do 002/2013")).toBeInTheDocument();

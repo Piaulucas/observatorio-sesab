@@ -18,6 +18,9 @@
 !/web/src/testes/
 !/web/publico/estatico/dados/
 !/.gitignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/publicar.yml
 !/LICENSE
 !/README.md
 !/api/__init__.py
@@ -39,6 +42,7 @@
 !/scripts/publico/exportar_publico.py
 !/scripts/publico/gerar_paridade.py
 !/scripts/publico/guarda_publico.py
+!/scripts/publico/preparar_metricas.py
 !/scripts/publico/publicar_pages.sh
 !/uv.lock
 !/web/package-lock.json
