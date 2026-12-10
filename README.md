@@ -46,15 +46,15 @@ O retrato publicado cobre **2023–2026**, como o Painel de Pagamentos do Portal
 | Empresas com pagamento aprovado no período | 39 |
 | Bases cadastradas | 50 |
 | Municípios identificados | 26 |
-| Pagamentos aprovados | 1.329 |
-| Valor aprovado | R$ 335.261.619,53 |
+| Pagamentos aprovados | 1.396 |
+| Valor aprovado | R$ 349.025.847,69 |
 | Período dos pagamentos | 2023–2026 |
 
 *Somam somente os pagamentos aprovados na conferência; os que aguardam revisão e os excluídos ficam de fora. O valor é o de remoção do Credenciamento 002/2013, menor que o total por recebedor no portal, que não separa credenciamento. O ano de 2026 está incompleto.*
 
 Cada base é identificada pelo CNPJ completo. As empresas são agrupadas pela raiz de oito dígitos do CNPJ, sem presumir grupo econômico ou vínculos entre pessoas jurídicas distintas. Os filtros territoriais associam pagamentos às bases somente pelo CNPJ completo.
 
-A cópia pública contém 110 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.329 pagamentos aprovados.
+A cópia pública contém 110 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.396 pagamentos aprovados.
 
 ## Fontes de dados
 

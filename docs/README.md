@@ -14,7 +14,7 @@ A pergunta que orienta o projeto é: **como a ampliação do cadastro de empresa
 
 O painel combina totais do período, filtros por ano, macrorregião e empresa, mapa das bases por município, ranking empresarial e lista de bases por cidade. Base é o cadastro de um CNPJ completo; empresa é a raiz de oito dígitos. O agrupamento não presume grupo econômico. Os filtros territoriais associam pagamentos ao cadastro somente pelo CNPJ completo.
 
-A cópia pública cobre 2023–2026 e inclui 50 bases e 110 agregados de pagamentos por CNPJ e ano. Esses agregados representam 1.329 pagamentos aprovados e R$ 335.261.619,53 em valores nominais. São números do retrato publicado em 10/12/2026, não totais de toda a SESAB. A fonte cobre pagamentos do período até 03/12/2026; 2026 é parcial.
+A cópia pública cobre 2023–2026 e inclui 50 bases e 110 agregados de pagamentos por CNPJ e ano. Esses agregados representam 1.396 pagamentos aprovados e R$ 349.025.847,69 em valores nominais. São números do retrato publicado em 10/12/2026, não totais de toda a SESAB. A fonte cobre pagamentos do período até 03/12/2026; 2026 é parcial.
 
 ## Fontes e limitações
 
