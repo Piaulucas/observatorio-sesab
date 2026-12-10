@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import type { FeatureCollection } from "../../api/tipos";
-import type { BasePublica } from "../agregar";
+import type { BasePublica, EmCredenciamento } from "../agregar";
 import { caminhoSvg, projetor, caixaDe } from "../../mapa/geo";
-import { porCidade, type FiltrosBI } from "./modelo";
+import { dataBR, porCidade, type FiltrosBI } from "./modelo";
 export function MapaBI({
   municipios,
   macros,
@@ -10,6 +10,8 @@ export function MapaBI({
   filtros,
   selecionar,
   voltar,
+  pendentes = [],
+  verPendentes,
 }: {
   municipios: FeatureCollection;
   macros: FeatureCollection;
@@ -17,6 +19,8 @@ export function MapaBI({
   filtros: FiltrosBI;
   selecionar: (id: string) => void;
   voltar: () => void;
+  pendentes?: EmCredenciamento[];
+  verPendentes?: () => void;
 }) {
   const [dica, setDica] = useState<string | null>(null);
   const mapa = useMemo(() => {
@@ -135,7 +139,52 @@ export function MapaBI({
             </text>
           );
         })}
+        {pendentes.map((p) => {
+          const f = municipios.features.find((f) => f.properties.id === p.cod_ibge);
+          if (!f?.properties.lbl) return null;
+          const [x0, y0] = mapa.proj(...f.properties.lbl),
+            junto = ids.has(p.cod_ibge),
+            x = junto ? x0 + 13 : x0,
+            y = junto ? y0 - 13 : y0;
+          return (
+            <g
+              key={p.cnpj}
+              className="pendente"
+              role="button"
+              tabIndex={0}
+              aria-label={`${p.nome_exibicao}, ${p.municipio}: em credenciamento, ainda não opera`}
+              onClick={(e) => {
+                e.stopPropagation();
+                verPendentes?.();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  verPendentes?.();
+                }
+              }}
+              onMouseEnter={() => setDica("p:" + p.cnpj)}
+              onMouseLeave={() => setDica(null)}
+              onFocus={() => setDica("p:" + p.cnpj)}
+              onBlur={() => setDica(null)}
+            >
+              <circle cx={x} cy={y} r={9} />
+            </g>
+          );
+        })}
       </svg>
+      {dica?.startsWith("p:") &&
+        (() => {
+          const p = pendentes.find((q) => "p:" + q.cnpj === dica);
+          return p ? (
+            <div className="dica-mapa dica-pendente" role="tooltip">
+              <b>{p.nome_exibicao}</b> · {p.municipio} (município do CNPJ)
+              <br />
+              Em credenciamento: habilitada no DOE em {dataBR(p.habilitada_em)}, aguardando termo de adesão. Ainda não
+              opera.
+            </div>
+          ) : null;
+        })()}
       {dica && grupos.some((g) => g.id === dica) && (
         <div className="dica-mapa" role="tooltip">
           {grupos.find((g) => g.id === dica)!.nome} ·{" "}

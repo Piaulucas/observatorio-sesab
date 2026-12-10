@@ -1,0 +1,14 @@
+{
+  "conferido_em": "2026-12-10",
+  "fonte": "Diário Oficial do Estado da Bahia (DOE), atos do Credenciamento 002/2013; triagem de 01/2025 a 10/12/2026",
+  "encerradas": [
+    {"cnpj": "14908844000140", "ato": "Distrato do termo de adesão 010/2013", "data": "2025-01-14", "doe_edicao": "19308", "doe_pagina": "100"},
+    {"cnpj": "16528761000150", "ato": "Distrato do termo de adesão 014/2014", "data": "2025-10-07", "doe_edicao": "20768", "doe_pagina": "72"}
+  ],
+  "em_credenciamento": [
+    {"cnpj": "63112183000157", "nome": "Via Medi Serviços em Saúde Ltda", "nome_exibicao": "Via Medi", "cod_ibge": "2903904", "habilitada_em": "2026-08-28", "doe_edicao": "22453", "doe_pagina": "71"},
+    {"cnpj": "53479260000158", "nome": "Hospitalar Cuidados em Saúde Ltda", "nome_exibicao": "Hospitalar Cuidados", "cod_ibge": "2908408", "habilitada_em": "2026-09-12", "doe_edicao": "22535", "doe_pagina": "59"},
+    {"cnpj": "10659630000398", "nome": "Satim Serviços Médicos Móvel Unipessoal Ltda", "nome_exibicao": "Satim", "cod_ibge": "2925303", "habilitada_em": "2026-09-16", "doe_edicao": "22552", "doe_pagina": "56"},
+    {"cnpj": "62399287000202", "nome": "Mais Med UTI Móvel Ltda", "nome_exibicao": "Mais Med", "cod_ibge": "2906808", "habilitada_em": "2026-10-21", "doe_edicao": "22727", "doe_pagina": "68"}
+  ]
+}

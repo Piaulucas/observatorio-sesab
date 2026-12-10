@@ -75,6 +75,23 @@ def exportar(dados, manifesto):
         b['territorio'] = {k: b['territorio'].get(k) for k in CAMPOS_TERRITORIO}
         assert re.fullmatch(r'\d{14}', b['cnpj'])
         b['nome_exibicao'] = exibicao(b['cnpj'], b['nome'])  # nome fantasia revisado; `nome` = razão social
+    # Situação atual pelo DOE (scripts/publico/situacao_doe.json): termo encerrado sai de "credenciadas hoje", mas a base
+    # continua no cadastro histórico. Habilitadas ainda sem termo de adesão vão à parte e nunca entram em total nenhum.
+    doe = json.loads((ROOT / 'scripts/publico/situacao_doe.json').read_text())
+    encerradas = {e['cnpj'] for e in doe['encerradas']}
+    for b in bases:
+        b['situacao'] = 'encerrada' if b['cnpj'] in encerradas else 'credenciada'
+    municipios = {f['properties']['id']: f['properties'] for f in
+                  json.loads((ROOT / 'api' / 'dados_referencia' / MALHAS['municipios']).read_text())['features']}
+    nome_macro = {m['id']: m['nome'] for m in agregar(dados, ANO_INICIAL, ANO_FINAL)['opcoes']['macrorregioes']}
+    em_credenciamento = []
+    for e in doe['em_credenciamento']:
+        assert re.fullmatch(r'\d{14}', e['cnpj']) and e['cnpj'] not in {b['cnpj'] for b in bases}
+        m = municipios[e['cod_ibge']]
+        em_credenciamento.append({'cnpj': e['cnpj'], 'nome': e['nome'], 'nome_exibicao': e['nome_exibicao'],
+                                  'municipio': m['nome'], 'cod_ibge': e['cod_ibge'], 'macro_id': m['macro_id'],
+                                  'macro': nome_macro.get(m['macro_id'], m['macro_id']), 'habilitada_em': e['habilitada_em'],
+                                  'doe_edicao': e['doe_edicao'], 'doe_pagina': e['doe_pagina']})
     nome_base = {b['cnpj']: b['nome'] for b in bases}
     ordem, ultimo_nome = [], {}
     soma = collections.defaultdict(lambda: [0, 0])
@@ -106,6 +123,8 @@ def exportar(dados, manifesto):
         'beneficiarios': beneficiarios,
         'pagamentos': pagamentos,
         'opcoes': opcoes,
+        'em_credenciamento': em_credenciamento,
+        'situacao_conferida_em': doe['conferido_em'],
         'snapshot_sha256': manifesto['snapshot_sha256'],
     }
 

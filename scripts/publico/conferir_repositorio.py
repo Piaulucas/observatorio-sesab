@@ -53,7 +53,8 @@ def conferir():
         for padrao in padroes:
             assert not re.search(padrao, texto), 'Revisar padrão sensível em: ' + nome
     d = json.loads(arquivos['web/publico/estatico/dados/observatorio.json'])
-    assert set(d) == {'formato','politica','cobertura','selecao','bases','beneficiarios','pagamentos','opcoes','snapshot_sha256'}
+    assert set(d) == {'formato','politica','cobertura','selecao','bases','beneficiarios','pagamentos','opcoes','snapshot_sha256',
+                      'em_credenciamento','situacao_conferida_em'}
     assert d['formato'] == 'observatorio-publico-v1'
     assert d['politica'] == 'aprovados-validacao-v1'
     assert set(d['cobertura']) == {'inicio','fim','snapshot_em','fonte','fonte_url','observacao','fonte_adquirida_em','publicado_em'}
@@ -64,10 +65,16 @@ def conferir():
             assert set(opcao) in ({'id','nome'}, {'cnpj','nome'})
     territorio = {'cod_ibge','municipio_ibge','uf','uf_origem','regiao_id','regiao','macro_id','macro','situacao_geografica'}
     for b in d['bases']:
-        assert set(b) == {'cnpj','nome','nome_exibicao','municipio','territorio','primeiro_ato'}
+        assert set(b) == {'cnpj','nome','nome_exibicao','municipio','territorio','primeiro_ato','situacao'}
+        assert b['situacao'] in ('credenciada', 'encerrada')
         assert set(b['territorio']) == territorio
     for b in d['beneficiarios']:
         assert set(b) == {'cnpj','nome'}
+    cadastradas = {b['cnpj'] for b in d['bases']}
+    for e in d['em_credenciamento']:  # habilitadas no DOE sem termo: fora de todo total
+        assert set(e) == {'cnpj','nome','nome_exibicao','municipio','cod_ibge','macro_id','macro','habilitada_em','doe_edicao','doe_pagina'}
+        assert e['cnpj'] not in cadastradas and re.fullmatch(r'\d{14}', e['cnpj'])
+        assert not any(p['cnpj'] == e['cnpj'] for p in d['pagamentos'])
     for b in d['bases'] + d['beneficiarios'] + d['pagamentos']:
         assert re.fullmatch(r'\d{14}', b['cnpj']), 'CNPJ fora do formato'
     chaves = []

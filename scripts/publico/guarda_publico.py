@@ -8,7 +8,8 @@ PROIBIDOS = [r'admin-api', r'/admin/', r'AdminApp', r'Central de Pend', r'estati
 PERMITIDOS = {'index.html', '_headers', 'robots.txt', 'dados/observatorio.json', 'dados/malha_macrorregioes.geojson',
               'dados/malha_regioes.geojson', 'dados/malha_municipios.geojson', 'dados/malha_contorno.geojson',
               'og-observatorio.png'}
-CHAVES_DADOS = {'formato', 'politica', 'cobertura', 'selecao', 'bases', 'beneficiarios', 'pagamentos', 'opcoes', 'snapshot_sha256'}
+CHAVES_DADOS = {'formato', 'politica', 'cobertura', 'selecao', 'bases', 'beneficiarios', 'pagamentos', 'opcoes', 'snapshot_sha256',
+                'em_credenciamento', 'situacao_conferida_em'}
 
 
 BLOCOS_PNG = {b'IHDR', b'PLTE', b'IDAT', b'IEND', b'tRNS', b'gAMA', b'cHRM', b'sRGB', b'sBIT', b'pHYs'}

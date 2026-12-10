@@ -6,6 +6,10 @@ import { MapaBI } from "./MapaBI";
 import {
   INICIAL,
   basesDoRecorte,
+  credenciadasHoje,
+  dataBR,
+  diasDesde,
+  emCredenciamento,
   cnpjFormatado,
   moeda,
   moedaCurta,
@@ -106,7 +110,8 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
     [anos],
   );
   const [f, setF] = useState<FiltrosBI>(inicial),
-    [modo, setModo] = useState<"ranking" | "lista">("ranking"),
+    [modo, setModo] = useState<"ranking" | "lista" | "pendentes">("ranking"),
+    [mostrarPend, setMostrarPend] = useState(true),
     [todas, setTodas] = useState(false);
   const periodoCompleto = anos.length
     ? `${anos[0]}–${anos.at(-1)}`
@@ -115,7 +120,11 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
   const opcoesEmpresas = ranking(dados, { ...f, empresa: null });
   const bases = basesDoRecorte(dados, f),
     ns = numeros(dados, f),
-    cidades = porCidade(bases);
+    cidades = porCidade(bases),
+    situacao = credenciadasHoje(dados, f),
+    pendentes = emCredenciamento(dados, f),
+    totalPendentes = (dados.em_credenciamento ?? []).length,
+    conferidoEm = dados.situacao_conferida_em ?? dados.cobertura.fim;
   const empresas = ranking(dados, f),
     selecionada = opcoesEmpresas.find((e) => e.raiz === f.empresa);
   useEffect(() => {
@@ -299,7 +308,7 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             </svg>
           </span>
           <span>
-            Observatório das remoções · SESAB
+            Observatório das Remoções · SESAB
             <small>
               <svg className="bandeira" role="img" aria-label="Bandeira da Bahia">
                 <use href="#bandeira-ba" />
@@ -388,13 +397,29 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
         <section className="palco" aria-label="Distribuição das bases">
           <div className="flutua" aria-live="polite">
             <span className="indicador-titulo">Bases credenciadas</span>
+            <div className="hoje">
+              <div>
+                <strong className="numero-hoje">{situacao.hoje}</strong>
+                <small>credenciadas hoje</small>
+              </div>
+              {pendentes.length > 0 && (
+                <div className="mais-pendentes">
+                  <strong>+{pendentes.length}</strong>
+                  <small>em credenciamento</small>
+                </div>
+              )}
+            </div>
+            <small className="cadastro">
+              {situacao.cadastro} no cadastro desde 2013
+              {situacao.cadastro > situacao.hoje ? " (inclui encerradas)" : ""}
+            </small>
             <strong className="numero-bases">{ns.bases}</strong>
             <small>
               {selecionada
                 ? `de ${selecionada.nome}`
                 : f.ano
                   ? `que receberam em ${f.ano}`
-                  : "no cadastro atual"}
+                  : "com pagamento ou no cadastro"}
             </small>
             <div className="resumo">
               <div>
@@ -423,6 +448,11 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             filtros={f}
             selecionar={escolherCidade}
             voltar={voltar}
+            pendentes={mostrarPend ? pendentes : []}
+            verPendentes={() => {
+              setF((a) => ({ ...a, cidade: null }));
+              setModo("pendentes");
+            }}
           />
           {(f.cidade || f.empresa) && (
             <button className="voltar-mapa" onClick={voltar}>
@@ -431,6 +461,17 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
           )}
           <p className="legenda">
             Bolha = bases por município do CNPJ.
+            {totalPendentes > 0 && (
+              <label className="leg-pendente">
+                <input
+                  type="checkbox"
+                  checked={mostrarPend}
+                  onChange={(e) => setMostrarPend(e.target.checked)}
+                />
+                <span className="anel" aria-hidden="true" />
+                Em credenciamento: habilitada no DOE, aguardando termo de adesão. Ainda não opera e não entra nos totais.
+              </label>
+            )}
             <span className="autoria">
               Projeto independente, sem vínculo com o Governo da Bahia ou a SESAB.
               <br />
@@ -469,11 +510,21 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
                   >
                     Todas as bases
                   </button>
+                  {totalPendentes > 0 && (
+                    <button
+                      aria-pressed={modo === "pendentes"}
+                      onClick={() => setModo("pendentes")}
+                    >
+                      Em credenciamento ({pendentes.length})
+                    </button>
+                  )}
                 </div>
                 <h2>
                   {modo === "ranking"
                     ? "Empresas que mais receberam"
-                    : "Bases por cidade"}
+                    : modo === "pendentes"
+                      ? "Próximas bases"
+                      : "Bases por cidade"}
                 </h2>
                 <p className="sub">
                   {periodo}
@@ -483,7 +534,9 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
                   ·{" "}
                   {modo === "ranking"
                     ? "Clique na empresa para ver as bases."
-                    : `${ns.bases} bases em ${ns.municipios} municípios.`}
+                    : modo === "pendentes"
+                      ? `Habilitadas pela comissão no DOE e aguardando o termo de adesão (cada base precisa do seu). Ainda não operam e não entram nos totais. DOE conferido até ${dataBR(conferidoEm)}.`
+                      : `${ns.bases} bases em ${ns.municipios} municípios.`}
                 </p>
               </>
             )}
@@ -503,6 +556,37 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
               </>
             ) : modo === "ranking" ? (
               listaRanking()
+            ) : modo === "pendentes" ? (
+              <ul className="pendentes">
+                {pendentes.map((p) => (
+                  <li key={p.cnpj}>
+                    <strong>{p.nome_exibicao}</strong>
+                    <span className="sub">
+                      {p.municipio} (município do CNPJ) · {p.macro}
+                    </span>
+                    <div className="passos" aria-label="Etapa: habilitada; falta o termo de adesão para operar">
+                      <span className="ok" />
+                      <span className="atual" />
+                      <span />
+                    </div>
+                    <small className="etapas">
+                      <span>Habilitada {dataBR(p.habilitada_em)}</span>
+                      <span>Sem termo há {diasDesde(p.habilitada_em, conferidoEm)} dias</span>
+                      <span>Operando</span>
+                    </small>
+                    <a
+                      href={`https://dool.egba.ba.gov.br/portal/visualizacoes/pdf/${p.doe_edicao}#e:${p.doe_edicao}/p:${p.doe_pagina}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      DOE ed. {p.doe_edicao}, p. {p.doe_pagina}
+                    </a>
+                  </li>
+                ))}
+                {!pendentes.length && (
+                  <p className="vazio">Nenhuma base em credenciamento neste recorte.</p>
+                )}
+              </ul>
             ) : (
               <>
                 {cidades.map((g) => (
