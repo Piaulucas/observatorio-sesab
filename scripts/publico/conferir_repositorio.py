@@ -65,8 +65,10 @@ def conferir():
             assert set(opcao) in ({'id','nome'}, {'cnpj','nome'})
     territorio = {'cod_ibge','municipio_ibge','uf','uf_origem','regiao_id','regiao','macro_id','macro','situacao_geografica'}
     for b in d['bases']:
-        assert set(b) == {'cnpj','nome','nome_exibicao','municipio','territorio','primeiro_ato','situacao'}
+        assert set(b) == {'cnpj','nome','nome_exibicao','municipio','territorio','primeiro_ato','situacao','encerrada_em'}
         assert b['situacao'] in ('credenciada', 'encerrada')
+        assert (b['situacao'] == 'encerrada') == bool(b['encerrada_em'])
+        assert b['encerrada_em'] is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}', b['encerrada_em'])
         assert set(b['territorio']) == territorio
     for b in d['beneficiarios']:
         assert set(b) == {'cnpj','nome'}

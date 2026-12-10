@@ -14,7 +14,7 @@ export interface Territorio {
   macro: string | null;
   situacao_geografica?: string | null;
 }
-export interface BasePublica { cnpj: string; nome: string; nome_exibicao?: string; municipio: string | null; territorio: Territorio; primeiro_ato: string | null; situacao?: "credenciada" | "encerrada" }
+export interface BasePublica { cnpj: string; nome: string; nome_exibicao?: string; municipio: string | null; territorio: Territorio; primeiro_ato: string | null; situacao?: "credenciada" | "encerrada"; encerrada_em?: string | null }
 /** Habilitada pela comissão no DOE e ainda sem termo de adesão: não opera e fica fora de todos os totais. */
 export interface EmCredenciamento { cnpj: string; nome: string; nome_exibicao: string; municipio: string; cod_ibge: string; macro_id: string; macro: string; habilitada_em: string; doe_edicao: string; doe_pagina: string }
 export interface PagamentoAnual { cnpj: string; ano: number; centavos: number; n: number }

@@ -111,7 +111,6 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
   );
   const [f, setF] = useState<FiltrosBI>(inicial),
     [modo, setModo] = useState<"ranking" | "lista" | "pendentes">("ranking"),
-    [mostrarPend, setMostrarPend] = useState(true),
     [todas, setTodas] = useState(false);
   const periodoCompleto = anos.length
     ? `${anos[0]}–${anos.at(-1)}`
@@ -121,10 +120,14 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
   const bases = basesDoRecorte(dados, f),
     ns = numeros(dados, f),
     cidades = porCidade(bases),
-    situacao = credenciadasHoje(dados, f),
-    pendentes = emCredenciamento(dados, f),
-    totalPendentes = (dados.em_credenciamento ?? []).length,
+    anoAtual = anos.at(-1) ?? null,
+    // Em credenciamento é situação de hoje: some quando o filtro está num ano anterior (decisão de 10/12/2026).
+    atual = !f.ano || f.ano === anoAtual,
+    situacao = credenciadasHoje(dados, f, anoAtual),
+    pendentes = atual ? emCredenciamento(dados, f) : [],
+    totalPendentes = atual ? (dados.em_credenciamento ?? []).length : 0,
     conferidoEm = dados.situacao_conferida_em ?? dados.cobertura.fim;
+  if (modo === "pendentes" && !totalPendentes) setModo("ranking");
   const empresas = ranking(dados, f),
     selecionada = opcoesEmpresas.find((e) => e.raiz === f.empresa);
   useEffect(() => {
@@ -399,7 +402,7 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             <span className="indicador-titulo">Bases credenciadas</span>
             <div className="hoje">
               <strong className="numero-hoje">{situacao.hoje}</strong>
-              <small className="rotulo-hoje">credenciadas hoje</small>
+              <small className="rotulo-hoje">{atual ? "credenciadas hoje" : `credenciadas em 31/12/${f.ano}`}</small>
               {pendentes.length > 0 && (
                 <>
                   <strong className="mais-pendentes">+{pendentes.length}</strong>
@@ -442,7 +445,7 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
             filtros={f}
             selecionar={escolherCidade}
             voltar={voltar}
-            pendentes={mostrarPend ? pendentes : []}
+            pendentes={pendentes}
             verPendentes={() => {
               setF((a) => ({ ...a, cidade: null }));
               setModo("pendentes");
@@ -453,23 +456,23 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
               ← Ver toda a Bahia
             </button>
           )}
-          {totalPendentes > 0 && (
-            <div className="legenda">
-              <label className="leg-pendente">
-                <input
-                  type="checkbox"
-                  checked={mostrarPend}
-                  onChange={(e) => setMostrarPend(e.target.checked)}
-                />
+          <div className="legenda" aria-label="Legenda do mapa">
+            <span className="leg-item">
+              <span className="ponto" aria-hidden="true" />
+              <span>
+                <b>Base credenciada</b> · o número indica quantas bases há no município
+              </span>
+            </span>
+            {totalPendentes > 0 && (
+              <span className="leg-item">
                 <span className="anel" aria-hidden="true" />
                 <span>
-                  <b>Em credenciamento</b>
-                  <br />
-                  Habilitada no DOE, aguardando termo de adesão. Ainda não opera e não entra nos totais.
+                  <b>Em credenciamento</b> · habilitada no DOE, aguardando termo de adesão. Ainda não opera e não
+                  entra nos totais.
                 </span>
-              </label>
-            </div>
-          )}
+              </span>
+            )}
+          </div>
         </section>
         <aside className="lado" aria-label="Empresas e bases">
           <div className="lado-cabecalho">
@@ -608,10 +611,6 @@ export function PainelCarregado({ dados, municipios, macros }: Recursos) {
               Projeto independente, sem vínculo com o Governo da Bahia ou a SESAB.
               <br />
               Criado por Lucas Almeida Piau Santana
-              <br />
-              <a href="https://github.com/Piaulucas/observatorio-sesab" target="_blank" rel="noopener noreferrer">
-                Código no GitHub
-              </a>
             </span>
           </footer>
         </aside>

@@ -78,9 +78,10 @@ def exportar(dados, manifesto):
     # Situação atual pelo DOE (scripts/publico/situacao_doe.json): termo encerrado sai de "credenciadas hoje", mas a base
     # continua no cadastro histórico. Habilitadas ainda sem termo de adesão vão à parte e nunca entram em total nenhum.
     doe = json.loads((ROOT / 'scripts/publico/situacao_doe.json').read_text())
-    encerradas = {e['cnpj'] for e in doe['encerradas']}
+    encerradas = {e['cnpj']: e['data'] for e in doe['encerradas']}
     for b in bases:
         b['situacao'] = 'encerrada' if b['cnpj'] in encerradas else 'credenciada'
+        b['encerrada_em'] = encerradas.get(b['cnpj'])  # data do ato no DOE; filtra "credenciadas" nos anos anteriores
     municipios = {f['properties']['id']: f['properties'] for f in
                   json.loads((ROOT / 'api' / 'dados_referencia' / MALHAS['municipios']).read_text())['features']}
     nome_macro = {m['id']: m['nome'] for m in agregar(dados, ANO_INICIAL, ANO_FINAL)['opcoes']['macrorregioes']}
