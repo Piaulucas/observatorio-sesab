@@ -2,7 +2,7 @@
 
 Documentação técnica complementar à [apresentação do projeto](../README.md).
 
-[Ver a demonstração pública](https://observatorio-sesab.pages.dev/)
+[Ver a demonstração pública](https://remocao-pacientes-ba.pages.dev/)
 
 ## Da pesquisa documental à pergunta analítica
 
