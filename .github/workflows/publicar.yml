@@ -35,6 +35,9 @@ jobs:
       - name: Conferir o repositório público (lista de arquivos e padrões sensíveis)
         run: python -I scripts/publico/conferir_repositorio.py
 
+      - name: Testes das regras de vínculo (dados sintéticos)
+        run: python -I -m unittest discover -s tests -p "test_vinculo_pagamentos.py" -v
+
       - uses: actions/setup-node@v4
         with:
           node-version: "24"

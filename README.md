@@ -1,118 +1,102 @@
-# Empresas de Remoção de Pacientes · Bahia — Credenciamento SESAB nº 002/2013
+# Empresas de Remoção de Pacientes · Bahia
 
-**Análise da distribuição geográfica das empresas de remoção de pacientes do Credenciamento SESAB nº 002/2013 e dos pagamentos aprovados a elas na Bahia.**
+**Pipeline de dados que concilia os pagamentos públicos do Estado da Bahia (FIPLAN) com os atos do Diário Oficial para atribuir cada pagamento à base credenciada certa do Credenciamento SESAB nº 002/2013, e publica o resultado num painel interativo.**
 
-[**Acessar dashboard interativo**](https://remocao-pacientes-ba.pages.dev/)
+Resultado: **1.396 pagamentos aprovados, R$ 349,0 milhões em 2023–2026**, distribuídos entre 50 bases de 41 empresas em 26 municípios.
+
+[**Acessar o painel**](https://remocao-pacientes-ba.pages.dev/)
 
 [![Painel Empresas de Remoção de Pacientes · Bahia: mapa da Bahia com as bases credenciadas, totais de 2023–2026 e ranking de empresas](docs/imagens/painel.png)](https://remocao-pacientes-ba.pages.dev/)
 
-<sub>Retrato de 10 de dezembro de 2026. Os números do site podem mudar a cada atualização.</sub>
+<sub>Retrato de 10 de dezembro de 2026. Os números do site mudam a cada atualização.</sub>
 
-## Sobre o projeto
+## O problema
 
-O painel Empresas de Remoção de Pacientes · Bahia é um projeto independente de análise e visualização de dados públicos relacionados ao Credenciamento SESAB nº 002/2013.
+O portal de dados abertos publica os pagamentos da SESAB, mas não diz a qual credenciamento cada pagamento pertence. O campo de processo vem preenchido sem padrão: o número que o FIPLAN usa para o termo de adesão às vezes difere do número publicado no Diário Oficial, o mesmo número aparece em empresas diferentes e há pagamentos registrados com o número de contrato de outra base. Somar por empresa dá um número errado.
 
-O objetivo é acompanhar a evolução das empresas e bases credenciadas na Bahia, sua distribuição territorial e os pagamentos realizados pela Secretaria da Saúde do Estado da Bahia.
+## Destaques técnicos
 
-O projeto busca contribuir para a investigação de duas questões:
+- **Vínculo por (CNPJ completo, termo de adesão).** Cada base é um CNPJ completo com o seu próprio termo. O número alternativo usado pelo FIPLAN só vale para o CNPJ em que foi registrado; matriz e filial nunca se misturam.
+- **Quarentena em vez de palpite.** Toda linha é classificada em uma de 12 classes. Só três são importáveis; na dúvida (instrumento divergente, pagamento anterior ao termo, número ambíguo, dado inválido), a linha vai para quarentena, nunca para o total.
+- **Revisão humana antes de publicar.** O que não fecha automaticamente vai para uma central de revisão; só entram no painel os pagamentos aprovados. Pendentes e excluídos ficam de fora.
+- **Conciliação conferida.** Totais conferidos em centavos, conferência com a fonte oficial, paridade entre a API interna e o JSON público, e uma guarda que reprova o pacote se houver campo ou arquivo fora da lista permitida.
 
-- **Distribuição territorial:** como as empresas e suas bases estão distribuídas pelo estado e como essa distribuição evoluiu?
-- **Distribuição financeira:** como os pagamentos evoluíram ao longo dos anos e como os recursos estão distribuídos entre os prestadores?
+## Arquitetura
 
-A proposta é transformar informações dispersas em fontes públicas em um painel visual, interativo e de consulta rápida.
+```
+CSV do portal (FIPLAN)          Diário Oficial (termos, habilitações, distratos)
+        │                                   │
+        ▼                                   ▼
+  regras de vínculo  ──────►  PostgreSQL (bases, termos, pagamentos, quarentena)
+  (scripts/vinculo_pagamentos.py)           │
+                                            ▼
+                         revisão humana (FastAPI + React, uso local)
+                                            │
+                                            ▼
+                    snapshot só com aprovados → exportador com lista de campos permitidos
+                                            │
+                                            ▼
+                    JSON agregado por CNPJ e ano → painel estático (Cloudflare Pages)
+```
 
-## Dashboard interativo
+A parte pública é estática: o navegador calcula os filtros sobre um JSON agregado, sem acesso ao banco. O banco, o acervo do Diário Oficial e a central de revisão ficam em ambiente privado; o repositório publica as regras de vínculo (com testes sobre dados sintéticos), o exportador, as guardas e o painel.
 
-O painel permite explorar os dados de forma geral ou filtrada, com atualização conjunta dos indicadores, do mapa e do ranking.
-
-**Principais funcionalidades:**
-
-- Mapa da Bahia com as bases credenciadas por município e as macrorregiões de saúde.
-- Filtros por ano, macrorregião e empresa.
-- Ranking de empresas por valores recebidos.
-- Lista de bases por cidade.
-- Detalhe de cada base, com nome fantasia, razão social, CNPJ e data de credenciamento, quando documentada.
-- Identificação das bases localizadas fora da Bahia.
-
-A interface foi desenvolvida para priorizar a leitura imediata dos dados, com detalhamento disponível conforme o interesse do usuário.
-
-## Dados disponíveis
-
-O retrato publicado cobre **2023–2026**, como o Painel de Pagamentos do Portal da Transparência da Bahia, e reúne:
+## Dados e escala
 
 | Indicador | Quantidade |
 |---|---:|
-| Empresas cadastradas | 41 |
-| Empresas com pagamento aprovado no período | 39 |
-| Bases cadastradas | 50 |
-| Municípios identificados | 26 |
-| Pagamentos aprovados | 1.396 |
+| Pagamentos importados no banco após o vínculo (todo o histórico) | 2.012 |
+| Incluídos após a revisão | 1.758 |
+| Excluídos na revisão | 254 |
+| Aprovados no período publicado (2023–2026) | 1.396 |
 | Valor aprovado | R$ 349.025.847,69 |
-| Período dos pagamentos | 2023–2026 |
+| Bases no cadastro (CNPJ completo) | 50, das quais 48 credenciadas hoje |
+| Empresas (raiz do CNPJ) | 41 |
+| Municípios com base | 26 |
 
-*Somam somente os pagamentos aprovados na conferência; os que aguardam revisão e os excluídos ficam de fora. O valor é o de remoção do Credenciamento 002/2013, menor que o total por recebedor no portal, que não separa credenciamento. O ano de 2026 está incompleto.*
+Fonte: pagamentos de janeiro de 2023 a 3 de dezembro de 2026; situação das bases conferida no Diário Oficial até 10 de dezembro de 2026.
 
-Cada base é identificada pelo CNPJ completo. As empresas são agrupadas pela raiz de oito dígitos do CNPJ, sem presumir grupo econômico ou vínculos entre pessoas jurídicas distintas. Os filtros territoriais associam pagamentos às bases somente pelo CNPJ completo.
-
-A cópia pública contém 110 agregados de pagamentos por CNPJ e ano, correspondentes aos 1.396 pagamentos aprovados.
-
-## Fontes de dados
-
-O projeto utiliza informações de fontes oficiais, incluindo:
-
-- [Portal de Dados Abertos do Estado da Bahia](https://dados.ba.gov.br/dataset/pagamentos) — registros financeiros do FIPLAN.
-- Diário Oficial do Estado da Bahia (DOOL/EGBA) — atos e termos relacionados aos credenciamentos. O acervo e as evidências de conferência não integram este repositório.
-- Secretaria da Saúde do Estado da Bahia (PDR 2026) — informações territoriais e regionalização da saúde.
-- Instituto Brasileiro de Geografia e Estatística (IBGE) — dados e malhas geográficas. As malhas derivadas publicadas estão separadas dos dados financeiros.
-
-A versão atual utiliza uma cópia dos dados financeiros obtida em 10 de dezembro de 2026 (atualizada pelo portal em 9 de dezembro), com pagamentos de janeiro de 2023 a 3 de dezembro de 2026.
-
-Os pagamentos são apresentados pelo ano de efetivação, independentemente do período em que o serviço foi realizado.
-
-## Tecnologias
+## Stack
 
 | Camada | Tecnologias |
 |---|---|
-| Interface | React, TypeScript e Vite |
-| Visualização geográfica | SVG com malhas do IBGE |
-| Tratamento e exportação | Python |
-| Armazenamento no ambiente de desenvolvimento | PostgreSQL |
-| Publicação | Cloudflare Pages |
-| Desenvolvimento | Engenharia de software assistida por IA |
+| Tratamento, regras e exportação | Python 3.13 (uv) |
+| Banco | PostgreSQL (psycopg 3) |
+| API e central de revisão (local) | FastAPI, Uvicorn, React |
+| Painel público | React 18, TypeScript, Vite, MapLibre GL com malhas do IBGE |
+| Testes | unittest (regras de vínculo), Vitest e Testing Library (painel) |
+| Publicação | GitHub Actions → Cloudflare Pages; contador de visitas em Pages Functions + Workers Analytics Engine |
 
-A versão pública é estática. Um exportador Python copia campos permitidos e agrega pagamentos por CNPJ e ano, com conferência da soma em centavos. O navegador calcula os filtros sobre esse JSON, sem acesso direto ao PostgreSQL ou à aplicação administrativa.
+O desenvolvimento foi assistido por agentes de IA, com as regras de conciliação definidas e cada achado aprovado pelo autor.
+
+## Como rodar
+
+```bash
+# regras de vínculo (sem banco, dados sintéticos)
+python -I -m unittest discover -s tests -p "test_vinculo_pagamentos.py" -v
+
+# painel público
+cd web
+npm ci
+npm run test:publico
+npm run build:publico
+npx vite preview --config vite.publico.config.ts   # http://127.0.0.1:4180/
+```
 
 ## Metodologia e limitações
 
-O projeto realiza análise estatística de dados públicos. Não constitui auditoria financeira individual nem ferramenta oficial da SESAB.
+- Análise de dados públicos; não é auditoria nem ferramenta oficial da SESAB.
+- Os valores são nominais, pelo ano do pagamento; 2026 está incompleto.
+- O mapa usa o município cadastral das bases, não o local dos atendimentos.
+- As empresas são agrupadas pela raiz do CNPJ, sem presumir grupo econômico.
+- Ausência de pagamento aprovado não demonstra ausência de serviço.
 
-Algumas considerações relevantes:
+O painel não usa cookies nem guarda dados pessoais; as visitas são contadas de forma agregada, sem IP.
 
-- Os totais representam somente pagamentos aprovados conforme critérios de associação ao credenciamento. Pagamentos que aguardam revisão e excluídos não entram.
-- O mapa utiliza o município cadastral das bases, não os locais individuais de realização dos atendimentos, e não demonstra cobertura assistencial.
-- O cadastro de bases é o atual e depende das datas documentais disponíveis; não representa necessariamente as empresas em atividade em cada ano.
-- Os valores são nominais, sem atualização monetária.
-- A disponibilidade de registros pode variar entre períodos. Ausência de pagamento aprovado não demonstra ausência de serviço.
-- A relação entre crescimento de empresas e evolução dos pagamentos permite investigar tendências, mas não estabelece causalidade automaticamente.
+## Fontes e licença
 
-## Próximas evoluções
-
-O projeto permanece em desenvolvimento, com melhorias previstas para:
-
-- Consultas individualizadas por CNPJ completo.
-- Ampliação e atualização das séries históricas.
-- Refinamento da classificação dos pagamentos.
-- Melhorias de visualização e interação.
-- Acompanhamento da distribuição territorial e financeira ao longo do tempo.
-
-## Licença
-
-O código deste repositório está sob a [licença MIT](LICENSE). A licença não se estende aos dados, às malhas geográficas e aos documentos de terceiros, que seguem as condições das respectivas fontes.
+[Portal de Dados Abertos da Bahia](https://dados.ba.gov.br/dataset/pagamentos) (FIPLAN), Diário Oficial do Estado da Bahia, SESAB (PDR 2026) e IBGE. O código está sob a [licença MIT](LICENSE), que não se estende aos dados e malhas de terceiros.
 
 ---
 
-**Projeto independente, sem vínculo institucional com o Governo do Estado da Bahia ou com a SESAB.**
-
-Desenvolvido por Lucas Almeida Piau Santana.
-
-[**Explorar o painel**](https://remocao-pacientes-ba.pages.dev/)
+Projeto independente, sem vínculo com o Governo do Estado da Bahia ou com a SESAB. Desenvolvido por Lucas Almeida Piau Santana.

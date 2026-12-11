@@ -7,6 +7,8 @@
 !/web/
 !/api/dados_referencia/
 !/scripts/publico/
+!/tests/
+!/tests/dados_sinteticos/
 !/web/publico/
 !/web/src/
 !/web/publico/estatico/
@@ -116,3 +118,6 @@
 **/.wrangler/
 **/.venv/
 **/dist*/
+!/scripts/vinculo_pagamentos.py
+!/tests/test_vinculo_pagamentos.py
+!/tests/dados_sinteticos/regras_vinculo.json
