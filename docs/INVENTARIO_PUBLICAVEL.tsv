@@ -61,3 +61,6 @@ web/vite.publico.config.ts	Código, testes e dependências da versão pública
 web/vitest.publico.config.ts	Código, testes e dependências da versão pública
 .github/workflows/publicar.yml	Confere, testa, monta e publica o painel no Cloudflare Pages a cada merge no main
 scripts/publico/preparar_metricas.py	Acrescenta o contador público de visitas ao build
+scripts/vinculo_pagamentos.py	Regras de vínculo entre pagamentos FIPLAN e termos de adesão (sem banco)
+tests/test_vinculo_pagamentos.py	Testes das regras de vínculo com dados sintéticos
+tests/dados_sinteticos/regras_vinculo.json	Regras sintéticas usadas pelos testes

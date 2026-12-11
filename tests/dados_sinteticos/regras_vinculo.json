@@ -1,0 +1,25 @@
+{
+  "_descricao": "Regras SINTÉTICAS para os testes de scripts/vinculo_pagamentos.py. CNPJs, termos e processos são fictícios; o arquivo real de regras fica fora do repositório.",
+  "versao": "sintetico",
+  "filtro_fonte": {
+    "orgao": "SESAB",
+    "tipo_pagamento": "PAGAMENTO PRINCIPAL",
+    "pagamento_efetivado": "Sim"
+  },
+  "processo_credenciamento": "002/2013",
+  "pendencias_sei": [
+    {
+      "cnpj": "00.000.202/0001-33",
+      "processo_fiplan": "320/2024",
+      "motivo": "Exemplo fictício: o FIPLAN usa um número sem ato correspondente no Diário Oficial.",
+      "fonte": "sintética"
+    }
+  ],
+  "processos_excluidos": [
+    {
+      "regex": "^0*01[./]?2018$",
+      "motivo": "Outro credenciamento (001/2018), fora do 002/2013",
+      "fonte": "sintética"
+    }
+  ]
+}
